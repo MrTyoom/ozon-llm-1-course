@@ -1,0 +1,76 @@
+
+
+endpoint=optimized model jobs=1 dataset=datasets/gpqa_stack16.jsonl limit=all
+
+averages (completed):
+  latency        : mean 0.22s / min 0.12s / max 0.45s
+  e2e per req    : mean 0.20s / max 0.80s (server: queue + inference)
+    queue time   : mean 0.0ms / min ≥ 300.0ms / max ≤ 300.0ms
+    prefill time : mean 202.0ms / min ≥ 300.0ms / max ≤ 500.0ms
+    decode time  : mean 0 / min ≥ 300.0ms / max ≤ 300.0ms
+  ttft           : mean 208.5ms / min ≥ 250.0ms / max ≤ 500.0ms
+  itl            : mean nan / min ≥ nan / max ≤ nan
+  prefix hit rate: 3.4%
+  kv cache usage : 0.0% (last snapshot)
+  elapsed        : 100.47s
+  prompt tok/s   : 15264
+  gen tok/s      : 4
+  prompt tokens  : mean 3423 / min 2184 / max 6925 per req
+  completion tok : mean 1 / min 1 / max 1 per req
+
+
+endpoint=optimized model jobs=32 dataset=datasets/gpqa_stack16.jsonl limit=all
+
+averages (completed):
+  latency        : mean 6.04s / min 0.42s / max 7.07s
+  e2e per req    : mean 5.63s / max 12.00s (server: queue + inference)
+    queue time   : mean 4.48s / min ≥ 300.0ms / max ≤ 10.00s
+    prefill time : mean 1.15s / min ≥ 500.0ms / max ≤ 2.00s
+    decode time  : mean 0 / min ≥ 300.0ms / max ≤ 300.0ms
+  ttft           : mean 6.00s / min ≥ 500.0ms / max ≤ 7.50s
+  itl            : mean nan / min ≥ nan / max ≤ nan
+  prefix hit rate: 0.0%
+  kv cache usage : 8.1% (last snapshot)
+  elapsed        : 86.99s
+  prompt tok/s   : 17603
+  gen tok/s      : 5
+  prompt tokens  : mean 3425 / min 2184 / max 6925 per req
+  completion tok : mean 1 / min 1 / max 1 per req
+
+
+endpoint=optimized model jobs=1 dataset=datasets/gpqa_main.jsonl limit=4
+
+averages (completed):
+  latency        : mean 24.43s / min 2.45s / max 81.03s
+  e2e per req    : mean 24.40s / max 120.30s (server: queue + inference)
+    queue time   : mean 0.0ms / min ≥ 300.0ms / max ≤ 300.0ms
+    prefill time : mean 44.4ms / min ≥ 300.0ms / max ≤ 300.0ms
+    decode time  : mean 24.36s / min ≥ 2.50s / max ≤ 120.00s
+  ttft           : mean 48.3ms / min ≥ 60.0ms / max ≤ 60.0ms
+  itl            : mean 16.8ms / min ≥ 25.0ms / max ≤ 25.0ms
+  prefix hit rate: 0.0%
+  kv cache usage : 2.8% (last snapshot)
+  elapsed        : 97.71s
+  prompt tok/s   : 9
+  gen tok/s      : 181
+  prompt tokens  : mean 215 / min 176 / max 263 per req
+  completion tok : mean 4414 / min 502 / max 14500 per req
+
+
+endpoint=optimized model jobs=32 dataset=datasets/gpqa_main.jsonl limit=64
+
+averages (completed):
+  latency        : mean 24.20s / min 1.89s / max 125.18s
+  e2e per req    : mean 24.13s / max 240.30s (server: queue + inference)
+    queue time   : mean 16.0ms / min ≥ 300.0ms / max ≤ 300.0ms
+    prefill time : mean 288.6ms / min ≥ 300.0ms / max ≤ 800.0ms
+    decode time  : mean 23.83s / min ≥ 2.00s / max ≤ 240.00s
+  ttft           : mean 330.1ms / min ≥ 80.0ms / max ≤ 750.0ms
+  itl            : mean 25.5ms / min ≥ 10.0ms / max ≤ 300.0ms
+  prefix hit rate: 0.0%
+  kv cache usage : 3.2% (last snapshot)
+  elapsed        : 125.19s
+  prompt tok/s   : 145
+  gen tok/s      : 1517
+  prompt tokens  : mean 285 / min 159 / max 1036 per req
+  completion tok : mean 2968 / min 179 / max 18190 per req

@@ -1,0 +1,29 @@
+services:
+  vllm-bkaryshev-qwen38-optimized:
+    image: vllm/vllm-openai:v0.32.0
+    container_name: vllm-bkaryshev-qwen38-optimized
+    command: >
+      Qwen/Qwen3.8-27B-FP8
+        --kv-cache-dtype fp8
+        --enable-prefix-caching
+        --max_num_seqs 256
+        --max-model-len 32000
+        --speculative-config '{"method":"qwen3_5_mtp","num_speculative_tokens":3,"enforce_eager":true}'
+    ports:
+      - "8112:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/hf_home
+      - ./cache:/root/.cache
+    environment:
+      - HF_HUB_OFFLINE=1
+      - HF_HOME=/root/hf_home
+      - TORCHINDUCTOR_CACHE_DIR=/root/.cache/vllm_torch_inductor
+      - VLLM_CACHE_ROOT=/root/.cache/vllm
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["6"]
+              capabilities: [gpu]

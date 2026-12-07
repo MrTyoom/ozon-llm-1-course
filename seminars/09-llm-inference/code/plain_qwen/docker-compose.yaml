@@ -1,0 +1,22 @@
+services:
+  vllm-bkaryshev-qwen38-vllm:
+    image: vllm/vllm-openai:v0.32.0
+    container_name: vllm-bkaryshev-qwen38-vllm
+    command: >
+      Qwen/Qwen3.8-27B-FP8
+        --max-num-seq 512
+    ports:
+      - "8111:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/hf_home
+    environment:
+      - HF_HUB_OFFLINE=1
+      - HF_HOME=/root/hf_home
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["5"]
+              capabilities: [gpu]
